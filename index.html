@@ -1,0 +1,1008 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Catálogo - MINITODO / ABARROTES</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    body {
+      background: #f5f5f5;
+      color: #222;
+    }
+
+    header {
+      background: #2d8f4e;
+      color: #fff;
+      padding: 12px 16px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+
+    .logo {
+      font-size: 1.2rem;
+      font-weight: 700;
+    }
+
+    .logo span {
+      font-size: 0.75rem;
+      font-weight: 400;
+      display: block;
+    }
+
+    .header-actions {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    .btn {
+      border: none;
+      padding: 7px 12px;
+      border-radius: 999px;
+      cursor: pointer;
+      font-size: 0.85rem;
+      font-weight: 600;
+      text-decoration: none;
+      display: inline-block;
+    }
+
+    .btn-light {
+      background: #ffffff;
+      color: #2d8f4e;
+    }
+
+    .btn-outline {
+      background: transparent;
+      color: #ffffff;
+      border: 1px solid rgba(255,255,255,0.7);
+    }
+
+    main {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 16px;
+    }
+
+    /* 🔹 BANNER / HERO PRINCIPAL */
+    .hero {
+      background: linear-gradient(135deg, #2d8f4e, #46b36a);
+      color: #ffffff;
+      border-radius: 18px;
+      padding: 18px 16px;
+      margin: 16px auto 8px;
+      max-width: 1100px;
+    }
+
+    .hero-content {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .hero-text {
+      flex: 1 1 230px;
+    }
+
+    .hero-title {
+      font-size: 1.4rem;
+      font-weight: 800;
+      margin-bottom: 4px;
+    }
+
+    .hero-subtitle {
+      font-size: 0.9rem;
+      opacity: 0.95;
+      margin-bottom: 8px;
+    }
+
+    .hero-badge {
+      display: inline-block;
+      font-size: 0.7rem;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(255,255,255,0.18);
+      margin-bottom: 6px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 6px;
+      align-items: center;
+    }
+
+    .hero-pill {
+      font-size: 0.75rem;
+      opacity: 0.9;
+    }
+
+    .hero-right {
+      flex: 0 0 180px;
+      text-align: center;
+      font-size: 0.8rem;
+      border-radius: 14px;
+      padding: 10px;
+      background: rgba(255,255,255,0.12);
+    }
+
+    .hero-right strong {
+      display: block;
+      font-size: 0.9rem;
+      margin-bottom: 4px;
+    }
+
+    @media (max-width: 600px) {
+      .hero-title {
+        font-size: 1.2rem;
+      }
+    }
+
+    /* 🔹 CONTROLES CATÁLOGO */
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    input[type="search"],
+    select {
+      padding: 8px 10px;
+      border-radius: 999px;
+      border: 1px solid #ddd;
+      min-width: 150px;
+      font-size: 0.9rem;
+      outline: none;
+    }
+
+    input[type="search"]:focus,
+    select:focus {
+      border-color: #2d8f4e;
+      box-shadow: 0 0 0 2px rgba(45, 143, 78, 0.2);
+    }
+
+    .category-title {
+      font-size: 1.05rem;
+      font-weight: 600;
+      margin: 16px 4px 8px;
+      color: #333;
+    }
+
+    .products-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+      gap: 12px;
+    }
+
+    .product-card {
+      background: #fff;
+      border-radius: 12px;
+      padding: 10px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.04);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .product-image {
+      width: 100%;
+      height: 120px;
+      border-radius: 8px;
+      object-fit: cover;
+      background: #eee;
+    }
+
+    .product-name {
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: #222;
+    }
+
+    .product-meta {
+      font-size: 0.8rem;
+      color: #666;
+    }
+
+    .product-price {
+      font-weight: 700;
+      color: #2d8f4e;
+      margin-top: 4px;
+      font-size: 0.9rem;
+    }
+
+    .card-footer {
+      margin-top: 6px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .btn-whatsapp {
+      flex: 1;
+      text-align: center;
+      font-size: 0.8rem;
+      padding: 6px 8px;
+      border-radius: 999px;
+      border: none;
+      cursor: pointer;
+      background: #25d366;
+      color: #fff;
+      text-decoration: none;
+      font-weight: 600;
+      display: inline-block;
+    }
+
+    .btn-cart {
+      flex: 1;
+      text-align: center;
+      font-size: 0.8rem;
+      padding: 6px 8px;
+      border-radius: 999px;
+      border: 1px solid #2d8f4e;
+      background: #fff;
+      color: #2d8f4e;
+      cursor: pointer;
+    }
+
+    .badge {
+      font-size: 0.7rem;
+      padding: 4px 8px;
+      border-radius: 999px;
+      background: #f0f0f0;
+      color: #555;
+      white-space: nowrap;
+    }
+
+    .no-results {
+      margin-top: 24px;
+      text-align: center;
+      color: #777;
+      font-size: 0.9rem;
+    }
+
+    /* 🔹 PANEL DUEÑO */
+    #adminView {
+      display: none;
+    }
+
+    .panel-title {
+      font-size: 1.1rem;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+
+    .admin-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1.1fr) minmax(0, 1.4fr);
+      gap: 16px;
+    }
+
+    .admin-card {
+      background: #ffffff;
+      border-radius: 10px;
+      padding: 12px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.04);
+      font-size: 0.85rem;
+    }
+
+    .admin-card h3 {
+      font-size: 0.95rem;
+      margin-bottom: 8px;
+    }
+
+    .form-group {
+      margin-bottom: 8px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .form-group label {
+      font-size: 0.8rem;
+    }
+
+    .form-group input,
+    .form-group select {
+      padding: 6px 8px;
+      border-radius: 6px;
+      border: 1px solid #ccc;
+      font-size: 0.85rem;
+    }
+
+    .admin-actions {
+      margin-top: 10px;
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .admin-actions .btn {
+      font-size: 0.8rem;
+      padding: 6px 10px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.8rem;
+    }
+
+    th, td {
+      padding: 6px;
+      border-bottom: 1px solid #eee;
+      text-align: left;
+    }
+
+    th {
+      background: #f5f5f5;
+      font-weight: 600;
+    }
+
+    .table-actions button {
+      font-size: 0.7rem;
+      padding: 4px 8px;
+      margin-right: 4px;
+      border-radius: 999px;
+      border: none;
+      cursor: pointer;
+    }
+
+    .btn-small-edit {
+      background: #1976d2;
+      color: #fff;
+    }
+
+    .btn-small-delete {
+      background: #d32f2f;
+      color: #fff;
+    }
+
+    .helper-text {
+      font-size: 0.75rem;
+      color: #666;
+      margin-top: 4px;
+    }
+
+    @media (max-width: 800px) {
+      .admin-layout {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="logo">
+    MINITODO / ABARROTES
+    <span>Catálogo en línea</span>
+  </div>
+
+  <div class="header-actions">
+    <button id="btnShowCatalog" class="btn btn-light">Catálogo</button>
+    <button id="btnShowCart" class="btn btn-light">
+      Carrito (<span id="cartCount">0</span>)
+    </button>
+    <button id="btnShowAdmin" class="btn btn-outline">Panel dueño</button>
+  </div>
+</header>
+
+<main>
+  <!-- 🔹 BANNER PRINCIPAL -->
+  <section class="hero" id="homeHero">
+    <div class="hero-content">
+      <div class="hero-text">
+        <span class="hero-badge">MINITODO / ABARROTES</span>
+        <h1 class="hero-title">Pedidos fáciles desde tu celular 📱</h1>
+        <p class="hero-subtitle">
+          Revisa el catálogo, agrega lo que necesites al carrito y mándanos tu pedido directo por WhatsApp.
+        </p>
+        <div class="hero-actions">
+          <button id="heroWhatsApp" class="btn btn-light">
+            Hacer pedido por WhatsApp
+          </button>
+          <span class="hero-pill">
+            Entregas a la zona cercana · Consulta disponibilidad
+          </span>
+        </div>
+      </div>
+
+      <div class="hero-right">
+        <strong>¿Cómo funciona?</strong>
+        <p>1. Busca tus productos</p>
+        <p>2. Agrégalos al carrito</p>
+        <p>3. Envía tu pedido por WhatsApp</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 🔹 VISTA CATÁLOGO -->
+  <section id="catalogView">
+    <div class="controls">
+      <input id="searchInput" type="search" placeholder="Buscar producto...">
+      <select id="categoryFilter">
+        <option value="todos">Todas las categorías</option>
+        <option value="Abarrotes">Abarrotes</option>
+        <option value="Bebidas">Bebidas</option>
+        <option value="Lácteos">Lácteos</option>
+        <option value="Higiene">Higiene y cuidado personal</option>
+        <option value="Limpieza">Limpieza del hogar</option>
+        <option value="Botanas">Botanas y dulces</option>
+        <option value="Otros">Otros</option>
+      </select>
+    </div>
+
+    <div id="productsContainer"></div>
+
+    <p class="no-results" id="noResults" style="display:none;">
+      No se encontraron productos con esos filtros.
+    </p>
+  </section>
+
+  <!-- 🔹 VISTA PANEL DUEÑO -->
+  <section id="adminView">
+    <p class="panel-title">Panel del dueño</p>
+
+    <div class="admin-layout">
+      <!-- Formulario -->
+      <div class="admin-card">
+        <h3>Agregar / editar producto</h3>
+        <form id="productForm">
+          <input type="hidden" id="productId">
+
+          <div class="form-group">
+            <label for="productName">Nombre del producto *</label>
+            <input type="text" id="productName" required placeholder="Ej. Coca-Cola 600 ml">
+          </div>
+
+          <div class="form-group">
+            <label for="productPrice">Precio (MXN) *</label>
+            <input type="number" id="productPrice" required step="0.01" min="0">
+          </div>
+
+          <div class="form-group">
+            <label for="productUnit">Unidad *</label>
+            <input type="text" id="productUnit" required placeholder="pieza, litro, bolsa, kg...">
+          </div>
+
+          <div class="form-group">
+            <label for="productCategory">Categoría *</label>
+            <select id="productCategory" required>
+              <option value="">Selecciona una categoría</option>
+              <option value="Abarrotes">Abarrotes</option>
+              <option value="Bebidas">Bebidas</option>
+              <option value="Lácteos">Lácteos</option>
+              <option value="Higiene">Higiene y cuidado personal</option>
+              <option value="Limpieza">Limpieza del hogar</option>
+              <option value="Botanas">Botanas y dulces</option>
+              <option value="Otros">Otros</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="productImage">URL o ruta de imagen</label>
+            <input type="text" id="productImage" placeholder="Ej. img/coca600.jpg o https://...">
+            <p class="helper-text">
+              Puedes usar fotos en una carpeta <strong>img/</strong> o enlaces de internet.
+            </p>
+          </div>
+
+          <div class="admin-actions">
+            <button type="submit" id="btnSaveProduct" class="btn btn-light">Guardar producto</button>
+            <button type="button" id="btnClearForm" class="btn btn-outline">Limpiar formulario</button>
+          </div>
+        </form>
+
+        <p class="helper-text" style="margin-top:10px;">
+          Para editar un producto, dale clic a <strong>Editar</strong> en la tabla de la derecha.
+        </p>
+      </div>
+
+      <!-- Lista de productos -->
+      <div class="admin-card">
+        <h3>Productos actuales</h3>
+        <p class="helper-text">
+          Estos son los productos que se muestran en el catálogo.
+        </p>
+
+        <div style="margin-top:8px; max-height: 360px; overflow:auto;">
+          <table>
+            <thead>
+              <tr>
+                <th>Nombre</th>
+                <th>Precio</th>
+                <th>Categoría</th>
+                <th></th>
+              </tr>
+            </thead>
+            <tbody id="adminProductsTableBody">
+              <!-- filas dinámicas -->
+            </tbody>
+          </table>
+        </div>
+
+        <div class="admin-actions">
+          <button type="button" id="btnResetDemo" class="btn btn-outline">
+            Restaurar productos de ejemplo
+          </button>
+          <button type="button" id="btnDeleteAll" class="btn btn-outline" style="border-color:#d32f2f; color:#d32f2f;">
+            Borrar todos los productos
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <p class="helper-text" style="margin-top:12px;">
+      Solo tú ves este panel. Tus clientes solo ven el catálogo normal.
+    </p>
+  </section>
+</main>
+
+<script>
+  // 🔧 CONFIGURACIÓN
+  const WHATSAPP_NUMBER = "525576969734"; // 52 + 5576969734
+  const ADMIN_PIN = "3106";
+
+  // 🔹 PRODUCTOS DE EJEMPLO
+  let products = [
+    { id: 1, name: "Coca-Cola 600 ml", price: 18, unit: "pieza", category: "Bebidas", image: "https://via.placeholder.com/300x200?text=Coca" },
+    { id: 2, name: "Pan Bimbo blanco grande", price: 45, unit: "pieza", category: "Abarrotes", image: "https://via.placeholder.com/300x200?text=Pan" },
+    { id: 3, name: "Leche entera 1 L", price: 28, unit: "litro", category: "Lácteos", image: "https://via.placeholder.com/300x200?text=Leche" }
+  ];
+
+  // 🔹 CARRITO
+  let cart = [];
+
+  // DOM ELEMENTS
+  const productsContainer = document.getElementById("productsContainer");
+  const searchInput = document.getElementById("searchInput");
+  const categoryFilter = document.getElementById("categoryFilter");
+  const noResults = document.getElementById("noResults");
+
+  const catalogView = document.getElementById("catalogView");
+  const adminView = document.getElementById("adminView");
+  const btnShowCatalog = document.getElementById("btnShowCatalog");
+  const btnShowAdmin = document.getElementById("btnShowAdmin");
+  const btnShowCart = document.getElementById("btnShowCart");
+  const cartCountSpan = document.getElementById("cartCount");
+  const heroWhatsAppBtn = document.getElementById("heroWhatsApp");
+
+  const adminTableBody = document.getElementById("adminProductsTableBody");
+  const productForm = document.getElementById("productForm");
+  const productIdInput = document.getElementById("productId");
+  const productNameInput = document.getElementById("productName");
+  const productPriceInput = document.getElementById("productPrice");
+  const productUnitInput = document.getElementById("productUnit");
+  const productCategoryInput = document.getElementById("productCategory");
+  const productImageInput = document.getElementById("productImage");
+  const btnClearForm = document.getElementById("btnClearForm");
+  const btnResetDemo = document.getElementById("btnResetDemo");
+  const btnDeleteAll = document.getElementById("btnDeleteAll");
+
+  // 🔹 CARRITO FUNCIONES
+  function getCartCount() {
+    return cart.reduce((sum, item) => sum + item.qty, 0);
+  }
+
+  function renderCartBadge() {
+    cartCountSpan.textContent = getCartCount();
+  }
+
+  function addToCart(product) {
+    const existing = cart.find(i => i.id === product.id);
+    if (existing) {
+      existing.qty += 1;
+    } else {
+      cart.push({ id: product.id, name: product.name, price: Number(product.price) || 0, qty: 1 });
+    }
+    renderCartBadge();
+  }
+
+  function sendCartWhatsApp() {
+    if (cart.length === 0) return;
+
+    let text = "Hola, quiero hacer este pedido:\n";
+    let total = 0;
+
+    cart.forEach(item => {
+      const lineTotal = item.price * item.qty;
+      total += lineTotal;
+      text += `- ${item.qty} x ${item.name} = $${lineTotal.toFixed(2)}\n`;
+    });
+
+    text += `\nTotal aproximado: $${total.toFixed(2)} MXN`;
+    const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(text)}`;
+    window.open(url, "_blank");
+  }
+
+  function openCartOverlay() {
+    if (cart.length === 0) {
+      alert("Tu carrito está vacío.");
+      return;
+    }
+
+    const overlay = document.createElement("div");
+    overlay.style.position = "fixed";
+    overlay.style.inset = "0";
+    overlay.style.background = "rgba(0,0,0,0.6)";
+    overlay.style.display = "flex";
+    overlay.style.alignItems = "center";
+    overlay.style.justifyContent = "center";
+    overlay.style.zIndex = "9999";
+
+    let rows = "";
+    let total = 0;
+
+    cart.forEach(item => {
+      const lineTotal = item.price * item.qty;
+      total += lineTotal;
+      rows += `
+        <tr>
+          <td>${item.name}</td>
+          <td>${item.qty}</td>
+          <td>$${item.price.toFixed(2)}</td>
+          <td>$${lineTotal.toFixed(2)}</td>
+        </tr>
+      `;
+    });
+
+    overlay.innerHTML = `
+      <div style="background:white; padding:20px; border-radius:10px; width:90%; max-width:420px;">
+        <h3 style="margin-bottom:10px; text-align:center;">Tu carrito</h3>
+        <div style="max-height:250px; overflow:auto;">
+          <table style="width:100%; border-collapse:collapse; font-size:0.8rem;">
+            <thead>
+              <tr>
+                <th>Producto</th>
+                <th>Cant.</th>
+                <th>Precio</th>
+                <th>Total</th>
+              </tr>
+            </thead>
+            <tbody>${rows}</tbody>
+          </table>
+        </div>
+        <p style="margin-top:8px; text-align:right; font-weight:bold;">
+          Total: $${total.toFixed(2)} MXN
+        </p>
+        <div style="margin-top:12px; display:flex; gap:8px; justify-content:flex-end; flex-wrap:wrap;">
+          <button id="cartSend" style="padding:8px 14px; background:#25d366; color:white; border:none; border-radius:8px;">Enviar WhatsApp</button>
+          <button id="cartClose" style="padding:8px 14px; background:#ccc; border:none; border-radius:8px;">Cerrar</button>
+        </div>
+      </div>
+    `;
+
+    document.body.appendChild(overlay);
+
+    document.getElementById("cartSend").onclick = () => {
+      sendCartWhatsApp();
+      document.body.removeChild(overlay);
+    };
+
+    document.getElementById("cartClose").onclick = () => {
+      document.body.removeChild(overlay);
+    };
+  }
+
+  // 🔹 CATÁLOGO
+  function applyFilters() {
+    const text = searchInput.value.trim().toLowerCase();
+    const selectedCategory = categoryFilter.value;
+
+    const filtered = products.filter(p => {
+      const matchesCategory = selectedCategory === "todos" || p.category === selectedCategory;
+      const matchesSearch = p.name.toLowerCase().includes(text);
+      return matchesCategory && matchesSearch;
+    });
+
+    renderProducts(filtered);
+  }
+
+  function renderProducts(list) {
+    productsContainer.innerHTML = "";
+
+    if (!list || list.length === 0) {
+      noResults.style.display = "block";
+      return;
+    }
+    noResults.style.display = "none";
+
+    const groups = {};
+    list.forEach(p => {
+      const cat = p.category || "Otros";
+      if (!groups[cat]) groups[cat] = [];
+      groups[cat].push(p);
+    });
+
+    Object.keys(groups).forEach(category => {
+      const title = document.createElement("h2");
+      title.className = "category-title";
+      title.textContent = category;
+
+      const grid = document.createElement("div");
+      grid.className = "products-grid";
+
+      groups[category].forEach(product => {
+        const card = document.createElement("article");
+        card.className = "product-card";
+
+        const img = document.createElement("img");
+        img.className = "product-image";
+        img.src = product.image || "https://via.placeholder.com/300x200?text=Sin+imagen";
+        img.alt = product.name;
+
+        const name = document.createElement("h3");
+        name.className = "product-name";
+        name.textContent = product.name;
+
+        const meta = document.createElement("p");
+        meta.className = "product-meta";
+        meta.textContent = product.unit ? `Unidad: ${product.unit}` : "";
+
+        const price = document.createElement("p");
+        price.className = "product-price";
+        price.textContent = `$${Number(product.price).toFixed(2)} MXN`;
+
+        const footer = document.createElement("div");
+        footer.className = "card-footer";
+
+        const badge = document.createElement("span");
+        badge.className = "badge";
+        badge.textContent = product.category || "Otros";
+
+        const btnWA = document.createElement("a");
+        btnWA.className = "btn-whatsapp";
+        btnWA.href = "#";
+        btnWA.textContent = "Pedir solo este";
+        btnWA.addEventListener("click", (e) => {
+          e.preventDefault();
+          const text = `Hola, quiero pedir:\n${product.name} - $${product.price} MXN`;
+          const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(text)}`;
+          window.open(url, "_blank");
+        });
+
+        const btnCart = document.createElement("button");
+        btnCart.className = "btn-cart";
+        btnCart.textContent = "Agregar al carrito";
+        btnCart.addEventListener("click", () => {
+          addToCart(product);
+        });
+
+        footer.appendChild(badge);
+        footer.appendChild(btnWA);
+        footer.appendChild(btnCart);
+
+        card.appendChild(img);
+        card.appendChild(name);
+        card.appendChild(meta);
+        card.appendChild(price);
+        card.appendChild(footer);
+
+        grid.appendChild(card);
+      });
+
+      productsContainer.appendChild(title);
+      productsContainer.appendChild(grid);
+    });
+  }
+
+  // 🔹 PANEL DEL DUEÑO
+  function showAdminPanel() {
+    const overlay = document.createElement("div");
+    overlay.style.position = "fixed";
+    overlay.style.inset = "0";
+    overlay.style.background = "rgba(0,0,0,0.6)";
+    overlay.style.display = "flex";
+    overlay.style.alignItems = "center";
+    overlay.style.justifyContent = "center";
+    overlay.style.zIndex = "9999";
+
+    overlay.innerHTML = `
+      <div style="background:white; padding:20px; border-radius:10px; text-align:center; width:280px;">
+        <h3 style="margin-bottom:8px;">PIN del dueño</h3>
+        <input id="adminPinBox" type="password" placeholder="Escribe el PIN" style="padding:8px; width:90%; margin:10px 0;">
+        <br>
+        <button id="adminPinOk" style="padding:8px 14px; background:#2d8f4e; color:white; border:none; border-radius:8px;">Entrar</button>
+        <button id="adminPinCancel" style="padding:8px 14px; margin-left:8px; background:#ccc; border:none; border-radius:8px;">Cancelar</button>
+      </div>
+    `;
+
+    document.body.appendChild(overlay);
+
+    document.getElementById("adminPinOk").onclick = () => {
+      const pinValue = document.getElementById("adminPinBox").value;
+      if (pinValue === ADMIN_PIN) {
+        catalogView.style.display = "block";
+        adminView.style.display = "block";
+        catalogView.style.display = "none";
+        document.body.removeChild(overlay);
+      } else {
+        alert("PIN incorrecto.");
+      }
+    };
+
+    document.getElementById("adminPinCancel").onclick = () => {
+      document.body.removeChild(overlay);
+    };
+  }
+
+  function clearForm() {
+    productIdInput.value = "";
+    productNameInput.value = "";
+    productPriceInput.value = "";
+    productUnitInput.value = "";
+    productCategoryInput.value = "";
+    productImageInput.value = "";
+  }
+
+  function renderAdminTable() {
+    adminTableBody.innerHTML = "";
+
+    if (!products || products.length === 0) {
+      const tr = document.createElement("tr");
+      const td = document.createElement("td");
+      td.colSpan = 4;
+      td.textContent = "No hay productos. Agrega alguno desde el formulario.";
+      tr.appendChild(td);
+      adminTableBody.appendChild(tr);
+      return;
+    }
+
+    products.forEach(prod => {
+      const tr = document.createElement("tr");
+
+      const tdName = document.createElement("td");
+      tdName.textContent = prod.name;
+
+      const tdPrice = document.createElement("td");
+      tdPrice.textContent = `$${Number(prod.price).toFixed(2)}`;
+
+      const tdCat = document.createElement("td");
+      tdCat.textContent = prod.category || "Otros";
+
+      const tdActions = document.createElement("td");
+      tdActions.className = "table-actions";
+
+      const btnEdit = document.createElement("button");
+      btnEdit.className = "btn-small-edit";
+      btnEdit.textContent = "Editar";
+      btnEdit.addEventListener("click", () => {
+        productIdInput.value = prod.id;
+        productNameInput.value = prod.name;
+        productPriceInput.value = prod.price;
+        productUnitInput.value = prod.unit;
+        productCategoryInput.value = prod.category;
+        productImageInput.value = prod.image || "";
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      });
+
+      const btnDelete = document.createElement("button");
+      btnDelete.className = "btn-small-delete";
+      btnDelete.textContent = "Borrar";
+      btnDelete.addEventListener("click", () => {
+        const ok = confirm(`¿Seguro que quieres borrar "${prod.name}"?`);
+        if (!ok) return;
+        products = products.filter(p => p.id !== prod.id);
+        cart = cart.filter(item => item.id !== prod.id);
+        renderAdminTable();
+        renderProducts(products);
+        renderCartBadge();
+      });
+
+      tdActions.appendChild(btnEdit);
+      tdActions.appendChild(btnDelete);
+
+      tr.appendChild(tdName);
+      tr.appendChild(tdPrice);
+      tr.appendChild(tdCat);
+      tr.appendChild(tdActions);
+
+      adminTableBody.appendChild(tr);
+    });
+  }
+
+  // 🔹 EVENTOS PANEL
+  productForm.addEventListener("submit", (e) => {
+    e.preventDefault();
+
+    const idExisting = productIdInput.value ? Number(productIdInput.value) : null;
+    const name = productNameInput.value.trim();
+    const price = parseFloat(productPriceInput.value);
+    const unit = productUnitInput.value.trim();
+    const category = productCategoryInput.value;
+    const image = productImageInput.value.trim();
+
+    if (!name || isNaN(price) || !unit || !category) {
+      alert("Llena todos los campos obligatorios (*)");
+      return;
+    }
+
+    if (idExisting) {
+      const index = products.findIndex(p => p.id === idExisting);
+      if (index !== -1) {
+        products[index] = { ...products[index], name, price, unit, category, image };
+      }
+    } else {
+      const maxId = products.reduce((max, p) => Math.max(max, p.id || 0), 0);
+      const newProduct = { id: maxId + 1, name, price, unit, category, image };
+      products.push(newProduct);
+    }
+
+    clearForm();
+    renderAdminTable();
+    renderProducts(products);
+  });
+
+  btnClearForm.addEventListener("click", clearForm);
+
+  btnResetDemo.addEventListener("click", () => {
+    if (!confirm("¿Restaurar productos de ejemplo?")) return;
+    products = [
+      { id: 1, name: "Coca-Cola 600 ml", price: 18, unit: "pieza", category: "Bebidas", image: "https://via.placeholder.com/300x200?text=Coca" },
+      { id: 2, name: "Pan Bimbo blanco grande", price: 45, unit: "pieza", category: "Abarrotes", image: "https://via.placeholder.com/300x200?text=Pan" },
+      { id: 3, name: "Leche entera 1 L", price: 28, unit: "litro", category: "Lácteos", image: "https://via.placeholder.com/300x200?text=Leche" }
+    ];
+    cart = [];
+    clearForm();
+    renderAdminTable();
+    renderProducts(products);
+    renderCartBadge();
+  });
+
+  btnDeleteAll.addEventListener("click", () => {
+    if (!confirm("¿Seguro que quieres borrar TODOS los productos?")) return;
+    products = [];
+    cart = [];
+    clearForm();
+    renderAdminTable();
+    renderProducts(products);
+    renderCartBadge();
+  });
+
+  // 🔹 BOTONES SUPERIORES
+  btnShowCatalog.addEventListener("click", () => {
+    catalogView.style.display = "block";
+    adminView.style.display = "none";
+  });
+
+  btnShowAdmin.addEventListener("click", showAdminPanel);
+  btnShowCart.addEventListener("click", openCartOverlay);
+
+  // 🔹 BOTÓN DEL BANNER
+  if (heroWhatsAppBtn) {
+    heroWhatsAppBtn.addEventListener("click", () => {
+      const text = "Hola, vi el catálogo de MINITODO / ABARROTES y quiero hacer un pedido.";
+      const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(text)}`;
+      window.open(url, "_blank");
+    });
+  }
+
+  // 🔹 INICIALIZACIÓN
+  renderProducts(products);
+  renderAdminTable();
+  renderCartBadge();
+  searchInput.addEventListener("input", applyFilters);
+  categoryFilter.addEventListener("change", applyFilters);
+</script>
+
+</body>
+</html>
